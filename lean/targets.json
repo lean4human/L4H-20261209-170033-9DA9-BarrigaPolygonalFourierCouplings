@@ -9,5 +9,39 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-170033-9DA9-BarrigaPolygonalFourierCouplings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $N$, can a single all-to-all circulant evolution with diagonal input and output phase shifters realize the $N$-dimensional discrete Fourier transform?\n\nSpecifically, for each $N$, ask whether there exist a coupling profile $c\\colon\\mathbb{Z}/N\\mathbb{Z}\\to\\mathbb{R}$ and two complex diagonal matrices $\\Phi^{\\mathrm{out}},\\Phi^{\\mathrm{in}}$ of size $N$, each with diagonal entries of modulus one, such that the real matrix $C_{jk}=c(k-j)$ satisfies\n$$\nc(0)=0,\\qquad c(-r)=c(r)\\ \\text{for all }r,\\qquad C_{jk}\\ne 0\\ \\text{for }j\\ne k,\n$$\nand\n$$\n\\Phi^{\\mathrm{out}}\\exp(-\\mathrm{i}C)\\Phi^{\\mathrm{in}}=F_N,\n\\qquad (F_N)_{jk}=\\frac{\\exp(-2\\pi\\mathrm{i}jk/N)}{\\sqrt{N}}.\n$$",
+          "title": "Barriga et al.’s polygonal coupling question for the discrete Fourier transform",
+          "value": "An affirmative answer gives a single interaction stage for the exact DFT at every size in the all-to-all polygonal model."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，能否用一次全互连的循环耦合演化，配合输入端和输出端的对角相移，实现 $N$ 维离散傅里叶变换？\n\n具体而言，对每个 $N$，问是否存在耦合函数 $c\\colon\\mathbb{Z}/N\\mathbb{Z}\\to\\mathbb{R}$ 和两个 $N$ 阶复对角矩阵 $\\Phi^{\\mathrm{out}},\\Phi^{\\mathrm{in}}$，两个矩阵的对角元模长均为 $1$，使实矩阵 $C_{jk}=c(k-j)$ 满足\n$$\nc(0)=0,\\qquad c(-r)=c(r)\\ \\text{对所有 }r,\\qquad C_{jk}\\ne 0\\ \\text{当 }j\\ne k,\n$$\n并且\n$$\n\\Phi^{\\mathrm{out}}\\exp(-\\mathrm{i}C)\\Phi^{\\mathrm{in}}=F_N,\n\\qquad (F_N)_{jk}=\\frac{\\exp(-2\\pi\\mathrm{i}jk/N)}{\\sqrt{N}}.\n$$",
+          "title": "Barriga 等人的离散傅里叶变换多边形耦合问题",
+          "value": "若答案为是，则全互连多边形模型在任意维数都只需一次耦合演化即可实现精确的离散傅里叶变换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edgar Barriga",
+          "Camila Muñoz",
+          "Alejandro Muñoz",
+          "Santiago Rojas-Rojas",
+          "Pablo Solano",
+          "Carla Hermann-Avigliano",
+          "Aldo Delgado"
+        ],
+        "locator": "arXiv:2609.05644v1, §II.B, p. 6, the sentence beginning “Whether the polygonal model can always yield solutions”. See the coupling matrix in Eq. (23), p. 4, its symmetry and the phase shifters in Eq. (29), p. 5, and the DFT convention in Eq. (4), p. 2.",
+        "path": "README.md",
+        "prior_credit": "Barriga et al. give analytic examples for N = 4, 5, 6, report numerical DFT solutions up to N = 31, and derive a circulant phase criterion in Appendix A. The fixed TrureTuring theorem PolygonalFourierCouplings.result gives exact equality in every positive dimension with strictly positive off-diagonal couplings, hence with nonzero couplings on all pairs of distinct modes.",
+        "revision": "828be19cd07cf326b2b9929cc8e9c4b5646dc5ba",
+        "sha256": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6"
+      },
+      "state": "preparing",
+      "target_digest": "55bfdeb1213d6757e9a31658a9c527f342ea7240632167bd8a3b9da1f50b3d40"
+    }
+  }
 }
