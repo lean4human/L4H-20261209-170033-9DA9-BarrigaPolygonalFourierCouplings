@@ -24,6 +24,30 @@
           "value": "若答案为是，则全互连多边形模型在任意维数都只需一次耦合演化即可实现精确的离散傅里叶变换。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 1 the profile is zero and both phases may be the identity, giving F1 = [1]. At N = 0 a NeZero instance is unavailable. At even sizes the half-period residue is self-opposite.",
+        "correspondence": {
+          "conclusion": "The chosen coupling and phase shifters yield exact equality to the Fourier matrix in the given mode order after one evolution. Appendix A §3 includes the curvature a = 1 condition for that order.",
+          "correspondence": "The frozen Target uses Fin N for mode labels and modular coupling offsets, NeZero N for positive size, and Mathlib’s complex matrix exponential with the matrix cast from real couplings. Its phase predicates and scalar Fourier entry formula follow the frozen manuscript.",
+          "definitions": "Eq. (23) and its page 5 symmetry condition define the real zero-diagonal symmetric circulant. Eq. (4) defines the normalized negative-sign DFT and Eq. (29) describes the phase shifters.",
+          "hypotheses": "The mathematical model uses positive dimension, real coupling values symmetric under negation of the residue, nonzero off-diagonal couplings, and diagonal phase matrices with unit-modulus entries.",
+          "reviewer": "site-review-vkyIBChPbPoEUxM7fEaTBfcP0g1Eic729gBGGjFI580",
+          "scope": "This is the algebraic existence question for the all-to-all family in §II.B. Prescribed coupling decay, manufacturable layouts, and the graph conjectures in §III have their own conditions.",
+          "source_statement": "The opening paragraph of §II.B on page 6 of arXiv:2609.05644v1 asks whether the polygonal model of Eq. (23) always realizes the DFT."
+        },
+        "dependencies": "The target imports Mathlib and defines the mathematical predicates from the frozen manuscript. For the proof submission, the fixed TrureTuring declaration supplies the witnesses and the wrapper specializes its propagator to time one.",
+        "domains": "The dimension is a positive natural number. The indices and profile offsets are residues modulo that number, the couplings are real, and the phases and evolution matrices are complex.",
+        "evidence": {
+          "audit_sha256": "84fdd0cd271ae7a6e844b0c89aa759db4068e2aa5d803be74ed432ca5e1ac542",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cfd715957d1305211d93a4d65ae219f57af4eae869c465eda3f94d3e9c921dde"
+        },
+        "nonvacuity": "For every positive size the witnesses must satisfy the exact matrix equality. Starting at N = 2 there are genuine off-diagonal coupling obligations.",
+        "preparer": "site-publication-828be19cd07cf326b2b9929cc8e9c4b5646dc5ba",
+        "reviewer": "site-review-vkyIBChPbPoEUxM7fEaTBfcP0g1Eic729gBGGjFI580",
+        "source_sha256": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6",
+        "target_digest": "55bfdeb1213d6757e9a31658a9c527f342ea7240632167bd8a3b9da1f50b3d40"
+      },
       "source": {
         "authors": [
           "Edgar Barriga",
@@ -40,7 +64,7 @@
         "revision": "828be19cd07cf326b2b9929cc8e9c4b5646dc5ba",
         "sha256": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55bfdeb1213d6757e9a31658a9c527f342ea7240632167bd8a3b9da1f50b3d40"
     }
   }
