@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $N$, can a single all-to-all circulant evolution with diagonal input and output phase shifters realize the $N$-dimensional discrete Fourier transform?",
+      "id": "positive-dimension",
+      "lean_fragment": "∀ (N : ℕ) [NeZero N], ∃ C : Matrix (Fin N) (Fin N) ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the real matrix $C_{jk}=c(k-j)$ satisfies\n$$\nc(0)=0,\\qquad c(-r)=c(r)\\ \\text{for all }r",
+      "id": "symmetric-circulant",
+      "lean_fragment": "∃ c : Fin N → ℝ, c 0 = 0 ∧ (∀ l, c (-l) = c l) ∧ ∀ i j, C i j = c (j - i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{jk}\\ne 0\\ \\text{for }j\\ne k",
+      "id": "all-to-all",
+      "lean_fragment": "(∀ i j, i ≠ j → C i j ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two complex diagonal matrices $\\Phi^{\\mathrm{out}},\\Phi^{\\mathrm{in}}$ of size $N$, each with diagonal entries of modulus one",
+      "id": "phase-shifters",
+      "lean_fragment": "∃ z : Fin N → ℂ, (∀ j, ‖z j‖ = 1) ∧ Φ = Matrix.diagonal z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(F_N)_{jk}=\\frac{\\exp(-2\\pi\\mathrm{i}jk/N)}{\\sqrt{N}}",
+      "id": "fourier-convention",
+      "lean_fragment": "Complex.exp (-((2 : ℕ) * Real.pi * Complex.I * (j : ℕ) * (k : ℕ)) / N) / Real.sqrt N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi^{\\mathrm{out}}\\exp(-\\mathrm{i}C)\\Phi^{\\mathrm{in}}=F_N",
+      "id": "single-stage-equality",
+      "lean_fragment": "Φout * NormedSpace.exp ((-Complex.I) • C.map (fun x : ℝ => (x : ℂ))) * Φin =\n        BarrigaPolygonalFourier.fourier N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-828be19cd07cf326b2b9929cc8e9c4b5646dc5ba",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies positive dimension, a real even circulant profile, nonzero off-diagonal entries, unimodular diagonal phases and the exact normalized Fourier matrix. The fixed TrureTuring theorem supplies witnesses with positive off-diagonal entries.",
+      "credit": "Edgar Barriga, Camila Muñoz, Alejandro Muñoz, Santiago Rojas-Rojas, Pablo Solano, Carla Hermann-Avigliano and Aldo Delgado pose the question in arXiv:2609.05644v1, §II.B, p. 6. Their analytic cases and numerical results motivate the universal question. The all-size formal answer is due to TrureTuring.",
+      "motivation": "One interaction region with input and output phases would implement the exact discrete Fourier transform at every size in the all-to-all polygonal model.",
+      "statement": "For every positive integer $N$, can a single all-to-all circulant evolution with diagonal input and output phase shifters realize the $N$-dimensional discrete Fourier transform?\n\nSpecifically, for each $N$, ask whether there exist a coupling profile $c\\colon\\mathbb{Z}/N\\mathbb{Z}\\to\\mathbb{R}$ and two complex diagonal matrices $\\Phi^{\\mathrm{out}},\\Phi^{\\mathrm{in}}$ of size $N$, each with diagonal entries of modulus one, such that the real matrix $C_{jk}=c(k-j)$ satisfies\n$$\nc(0)=0,\\qquad c(-r)=c(r)\\ \\text{for all }r,\\qquad C_{jk}\\ne 0\\ \\text{for }j\\ne k,\n$$\nand\n$$\n\\Phi^{\\mathrm{out}}\\exp(-\\mathrm{i}C)\\Phi^{\\mathrm{in}}=F_N,\n\\qquad (F_N)_{jk}=\\frac{\\exp(-2\\pi\\mathrm{i}jk/N)}{\\sqrt{N}}.\n$$",
+      "title": "Barriga et al.’s polygonal coupling question for the discrete Fourier transform"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐项刻画正整数维数、零对角实对称循环耦合、非零非对角元、单位模对角相移以及给定指标顺序下的精确傅里叶矩阵。固定的 TrureTuring 声明给出非对角元严格为正的见证。",
+      "credit": "Edgar Barriga、Camila Muñoz、Alejandro Muñoz、Santiago Rojas-Rojas、Pablo Solano、Carla Hermann-Avigliano 和 Aldo Delgado 在 arXiv:2609.05644v1 第 6 页 §II.B 提出全维数问题，并给出解析例子与数值证据。全维数形式化解答归于 TrureTuring。",
+      "motivation": "若存在所求耦合，全互连多边形模型在每个正整数维数只需一次耦合演化和输入输出相移即可实现精确的离散傅里叶变换。",
+      "statement": "对每个正整数 $N$，能否用一次全互连的循环耦合演化，配合输入端和输出端的对角相移，实现 $N$ 维离散傅里叶变换？\n\n具体而言，对每个 $N$，问是否存在耦合函数 $c\\colon\\mathbb{Z}/N\\mathbb{Z}\\to\\mathbb{R}$ 和两个 $N$ 阶复对角矩阵 $\\Phi^{\\mathrm{out}},\\Phi^{\\mathrm{in}}$，两个矩阵的对角元模长均为 $1$，使实矩阵 $C_{jk}=c(k-j)$ 满足\n$$\nc(0)=0,\\qquad c(-r)=c(r)\\ \\text{对所有 }r,\\qquad C_{jk}\\ne 0\\ \\text{当 }j\\ne k,\n$$\n并且\n$$\n\\Phi^{\\mathrm{out}}\\exp(-\\mathrm{i}C)\\Phi^{\\mathrm{in}}=F_N,\n\\qquad (F_N)_{jk}=\\frac{\\exp(-2\\pi\\mathrm{i}jk/N)}{\\sqrt{N}}.\n$$",
+      "title": "Barriga 等人的离散傅里叶变换多边形耦合问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-170033-9DA9-BarrigaPolygonalFourierCouplings",
+  "review_scope": {
+    "boundary_cases": "At N = 1 the profile is zero and both phases may be the identity, giving F1 = [1]. At N = 0 a NeZero instance is unavailable. At even sizes the half-period residue is self-opposite.",
+    "correspondence": {
+      "conclusion": "The chosen coupling and phase shifters yield exact equality to the Fourier matrix in the given mode order after one evolution. Appendix A §3 includes the curvature a = 1 condition for that order.",
+      "correspondence": "The frozen Target uses Fin N for mode labels and modular coupling offsets, NeZero N for positive size, and Mathlib’s complex matrix exponential with the matrix cast from real couplings. Its phase predicates and scalar Fourier entry formula follow the frozen manuscript.",
+      "definitions": "Eq. (23) and its page 5 symmetry condition define the real zero-diagonal symmetric circulant. Eq. (4) defines the normalized negative-sign DFT and Eq. (29) describes the phase shifters.",
+      "hypotheses": "The mathematical model uses positive dimension, real coupling values symmetric under negation of the residue, nonzero off-diagonal couplings, and diagonal phase matrices with unit-modulus entries.",
+      "reviewer": "site-review-vkyIBChPbPoEUxM7fEaTBfcP0g1Eic729gBGGjFI580",
+      "scope": "This is the algebraic existence question for the all-to-all family in §II.B. Prescribed coupling decay, manufacturable layouts, and the graph conjectures in §III have their own conditions.",
+      "source_statement": "The opening paragraph of §II.B on page 6 of arXiv:2609.05644v1 asks whether the polygonal model of Eq. (23) always realizes the DFT."
+    },
+    "dependencies": "The target imports Mathlib and defines the mathematical predicates from the frozen manuscript. For the proof submission, the fixed TrureTuring declaration supplies the witnesses and the wrapper specializes its propagator to time one.",
+    "domains": "The dimension is a positive natural number. The indices and profile offsets are residues modulo that number, the couplings are real, and the phases and evolution matrices are complex.",
+    "nonvacuity": "For every positive size the witnesses must satisfy the exact matrix equality. Starting at N = 2 there are genuine off-diagonal coupling obligations.",
+    "preparer": "site-publication-828be19cd07cf326b2b9929cc8e9c4b5646dc5ba",
+    "reviewer": "site-review-vkyIBChPbPoEUxM7fEaTBfcP0g1Eic729gBGGjFI580",
+    "source_sha256": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6",
+    "target_digest": "55bfdeb1213d6757e9a31658a9c527f342ea7240632167bd8a3b9da1f50b3d40"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edgar Barriga",
+      "Camila Muñoz",
+      "Alejandro Muñoz",
+      "Santiago Rojas-Rojas",
+      "Pablo Solano",
+      "Carla Hermann-Avigliano",
+      "Aldo Delgado"
+    ],
+    "locator": "arXiv:2609.05644v1, §II.B, p. 6, the sentence beginning “Whether the polygonal model can always yield solutions”. See the coupling matrix in Eq. (23), p. 4, its symmetry and the phase shifters in Eq. (29), p. 5, and the DFT convention in Eq. (4), p. 2.",
+    "path": "README.md",
+    "prior_credit": "Barriga et al. give analytic examples for N = 4, 5, 6, report numerical DFT solutions up to N = 31, and derive a circulant phase criterion in Appendix A. The fixed TrureTuring theorem PolygonalFourierCouplings.result gives exact equality in every positive dimension with strictly positive off-diagonal couplings, hence with nonzero couplings on all pairs of distinct modes.",
+    "revision": "828be19cd07cf326b2b9929cc8e9c4b5646dc5ba",
+    "sha256": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6"
+  },
+  "source_digest": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6",
+  "sources": {
+    "README.md": {
+      "sha256": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.Operator\n\n/-- The unitary-normalized DFT with the negative sign convention of Eq. (4). -/\nnoncomputable def BarrigaPolygonalFourier.fourier (N : ℕ) :\n    Matrix (Fin N) (Fin N) ℂ := fun j k =>\n  Complex.exp (-((2 : ℕ) * Real.pi * Complex.I * (j : ℕ) * (k : ℕ)) / N) / Real.sqrt N\n\n/-- The real, symmetric, zero-diagonal circulant of Eq. (23). -/\ndef BarrigaPolygonalFourier.IsPolygonalCoupling {N : ℕ} [NeZero N]\n    (C : Matrix (Fin N) (Fin N) ℝ) : Prop :=\n  ∃ c : Fin N → ℝ, c 0 = 0 ∧ (∀ l, c (-l) = c l) ∧ ∀ i j, C i j = c (j - i)\n\n/-- A phase shifter is diagonal with entries of modulus one. -/\ndef BarrigaPolygonalFourier.IsUnimodularDiagonal {N : ℕ}\n    (Φ : Matrix (Fin N) (Fin N) ℂ) : Prop :=\n  ∃ z : Fin N → ℂ, (∀ j, ‖z j‖ = 1) ∧ Φ = Matrix.diagonal z\n\n/-- Barriga et al., §II.B. One all-to-all circulant evolution with input and\noutput phase shifters realizes the DFT in every positive dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) [NeZero N], ∃ C : Matrix (Fin N) (Fin N) ℝ,\n    BarrigaPolygonalFourier.IsPolygonalCoupling C ∧ (∀ i j, i ≠ j → C i j ≠ 0) ∧\n    ∃ Φout Φin : Matrix (Fin N) (Fin N) ℂ,\n      BarrigaPolygonalFourier.IsUnimodularDiagonal Φout ∧\n      BarrigaPolygonalFourier.IsUnimodularDiagonal Φin ∧\n      Φout * NormedSpace.exp ((-Complex.I) • C.map (fun x : ℝ => (x : ℂ))) * Φin =\n        BarrigaPolygonalFourier.fourier N\n",
+    "state": "preparing",
+    "target_digest": "55bfdeb1213d6757e9a31658a9c527f342ea7240632167bd8a3b9da1f50b3d40"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive-size domain starts with N = 1. At that size the zero coupling and identity phases give the scalar Fourier matrix [1].",
+      "clause": "positive-dimension",
+      "conclusion": "The proposition asserts the affirmative answer to the paper’s all-size existence question for a single evolution stage.",
+      "definitions": "A positive integer size is expressed by a natural number N with a NeZero N instance. Fin N supplies its N labels.",
+      "dependencies": "Equation (23) specifies the dimension-dependent coupling family. Equation (4) and Eq. (29) provide the transform and phase-shifter convention.",
+      "hypotheses": "An admissible size has N positive. The real circulant and the two phase shifters are chosen as witnesses at that size.",
+      "nonvacuity": "Every positive natural number admits the required NeZero instance, so the target asks for witnesses at every such size.",
+      "quantifiers": "The request ranges over each size separately. The existential witnesses lie inside the universal quantifier for N and may depend on the dimension.",
+      "scope_and_credit": "Barriga and coauthors pose the universal polygonal question in version 1. The one-mode interpretation is the algebraic endpoint stated in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-opposite residue at even dimension satisfies the symmetry identity directly. For N = 1 the zero residue is the entire profile domain.",
+      "clause": "symmetric-circulant",
+      "conclusion": "The formula C i j = c (j - i) produces the right-shifted rows of Eq. (23). The zero value and the even profile give zero diagonal and symmetry.",
+      "definitions": "Fin N represents the residues of Z/NZ with modular subtraction and negation. The Lean row i corresponds to the manuscript row j, and the Lean column j to manuscript column k.",
+      "dependencies": "The coupling family reads directly from Eq. (23) with the symmetry stated on page 5. Appendix A §1 treats a common propagation constant as a global phase.",
+      "hypotheses": "The profile value at zero is zero, and its value at each negative residue equals its value at the opposite residue.",
+      "nonvacuity": "The rule determines the entries for each ordered pair of modes. At N = 2 the single nonzero residue can carry a real value shared by both off-diagonals.",
+      "quantifiers": "For the chosen dimension and matrix, one real profile c supplies all residue classes and every matrix entry. The parity condition covers every residue.",
+      "scope_and_credit": "Barriga and coauthors supply the polygonal matrix and its symmetry. The Lean predicate expresses their real circulant coupling family using a residue-indexed profile.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the distinct-pair condition is vacuous. At N = 2 the two ordered off-diagonal entries give the single undirected edge.",
+      "clause": "all-to-all",
+      "conclusion": "Every off-diagonal entry of the real matrix is nonzero, which is the complete interaction graph in the manuscript.",
+      "definitions": "An edge corresponds to the nonvanishing real coupling of its two distinct modes. The symmetry predicate supplies equal entries for the two directions.",
+      "dependencies": "This obligation is separate from circulant parity. The positive off-diagonals in the fixed TrureTuring theorem satisfy the required inequalities via ne_of_gt.",
+      "hypotheses": "The antecedent i ≠ j restricts the edge condition to distinct modes. The diagonal is zero by the coupling profile.",
+      "nonvacuity": "At every size N ≥ 2 there are distinct modes, and each associated coupling is constrained to be nonzero.",
+      "quantifiers": "The nonzero condition ranges over every ordered pair of distinct modes of the same chosen matrix.",
+      "scope_and_credit": "The paper supplies the complete weighted graph model. TrureTuring proves existence with strictly positive entries for that model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In size one each diagonal consists of a single complex unit. The identity choice meets both modulus conditions.",
+      "clause": "phase-shifters",
+      "conclusion": "The two diagonal predicates ensure that the two factors implement phase shifts on the input and output modes respectively.",
+      "definitions": "Matrix.diagonal z places z j on the jth diagonal entry and zero elsewhere. The complex norm on z j is its modulus.",
+      "dependencies": "The norm is the complex norm from Mathlib. The balanced entries used to construct the phases in Eq. (29b) and Eq. (29c) have modulus one after normalization.",
+      "hypotheses": "Both input and output phase shifters are diagonal and unimodular. Their positions in the product are fixed by Eq. (29a).",
+      "nonvacuity": "Identity matrices already satisfy the phase predicates. The transform equation imposes their joint compatibility with the chosen coupling.",
+      "quantifiers": "The target chooses both phases in the same dimension as C. Each chosen diagonal has a norm-one complex entry at every mode.",
+      "scope_and_credit": "The placement and modulus conditions come from Barriga and coauthors’ dephasing procedure. The target permits any two phases realizing the stipulated equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row and zero column have the common normalized constant entry. For N = 1 the single entry is exactly one.",
+      "clause": "fourier-convention",
+      "conclusion": "Expanding the paper’s omega to the power j k gives the negative-sign Fourier kernel and the factor one over square root of N.",
+      "definitions": "The definition uses the canonical natural indices of Fin N, the complex imaginary unit, and scalar division by the real square root of N.",
+      "dependencies": "The scalar exponential, square root, and canonical Fin labels encode Eq. (4). The Appendix A curvature a = 1 preserves the displayed column order.",
+      "hypotheses": "The target requires positive N, so both the exponent denominator N and the normalization factor square root of N are nonzero.",
+      "nonvacuity": "For each positive size the kernel specifies all entries in the displayed order, including entries beyond the first row when N exceeds one.",
+      "quantifiers": "The Fourier definition assigns an entry for each row j and column k at the universally quantified size N.",
+      "scope_and_credit": "The chosen negative-sign normalized Fourier convention is the one used by Barriga and coauthors in Eq. (4). It fixes the concrete target matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the exponential of the zero matrix is the identity. At higher sizes the equality is a single matrix identity and specifies every mode pair.",
+      "clause": "single-stage-equality",
+      "conclusion": "The exact product equals the stated DFT in the displayed mode order, with the output phase on the left and input phase on the right.",
+      "definitions": "The real coupling is cast entrywise to a complex matrix and multiplied by negative i. NormedSpace.exp acts on the resulting matrix, and the phases multiply on the stated sides.",
+      "dependencies": "Equation (24) supplies the matrix exponential, Eq. (29a) supplies the product order, and Eq. (A.12) requires exact phases of the Fourier matrix.",
+      "hypotheses": "The manuscript absorbs propagation length into the real couplings. The witnesses obey the circulant, all-to-all and phase conditions before the equality is imposed.",
+      "nonvacuity": "The identity constrains the entire complex matrix including entry phases. Satisfying the balancing condition alone would only fix the moduli.",
+      "quantifiers": "For each positive size the same chosen C and both chosen phase matrices must satisfy the equality as matrices on all N modes.",
+      "scope_and_credit": "Barriga and coauthors give finite examples and a phase criterion. The fixed TrureTuring theorem specializes its propagator to time one for the full affirmative target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfd715957d1305211d93a4d65ae219f57af4eae869c465eda3f94d3e9c921dde",
+  "repository": "lean4human/L4H-20261209-170033-9DA9-BarrigaPolygonalFourierCouplings",
+  "reviewer_operation": "site-review-vkyIBChPbPoEUxM7fEaTBfcP0g1Eic729gBGGjFI580",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The §II.B opening question, Eq. (23), the circulant symmetry on page 5, Eqs. (4) and (29), and Appendix A §3 fix the positive-size quantifier, the real zero-diagonal symmetric full coupling, the two diagonal unit phases, and the exact signed and normalized transform in its displayed order. The six clauses cover the frozen statement and its index and exponential conventions. The paper identifies finite solutions and a phase criterion, and the fixed upstream theorem supplies the general affirmative proof.",
+  "source_digest": "c52991d4552996a155202b516d3479776cd6588444e5ff5ee97333879332e0f6",
+  "target_id": "proposition"
+}
